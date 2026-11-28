@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0E7656">
 <meta name="description" content="Gastos diarios, presupuesto, metas de ahorro y panorama del hogar de Raúl y Jazmín.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
@@ -854,7 +854,7 @@ document.addEventListener("submit", async e=>{
       const hadLocal = S.mode!=="sheets" && (S.gastos.length||S.aportes.length);
       if(hadLocal){ for(const g of S.gastos){ const d=Object.assign({},g); delete d.id; queue.push({action:"updGasto",id:g.id,data:d}); } for(const a of S.aportes){ const d=Object.assign({},a); delete d.id; queue.push({action:"updAporte",id:a.id,data:d}); } }
       S.mode="sheets"; fromServer(data); toast("Conectado con tu planilla"); location.hash="inicio"; flush();
-    }catch(err){ toast(err&&err.code==="clave"?"La clave no coincide con la de la planilla.":"No se pudo conectar. Revisa la dirección y que la app web esté publicada para «Cualquier usuario»."); btn.disabled=false; btn.textContent="Conectar y sincronizar"; }
+    }catch(err){ toast(err&&err.code==="clave"?"La clave no coincide con la de la planilla.":"No se pudo conectar. Revisa la dirección y que la app web esté publicada para «Cualquier persona»."); btn.disabled=false; btn.textContent="Conectar y sincronizar"; }
     return;
   }
   if(f.classList.contains("fEditAporte")){
